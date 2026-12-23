@@ -5,6 +5,11 @@
   --muted: #66635b;
   --line: rgba(27, 26, 23, 0.12);
   --accent: #2c4a3e;
+
+  /* Bộ font mới */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-script: 'Fleur De Leah', cursive;
+  --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -22,7 +27,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
