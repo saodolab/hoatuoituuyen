@@ -6,5 +6,53 @@
     "image": "/images/hoa-01.jpg",
     "category": "hoa-bo",
     "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+  {
+    "id": "hoa-02",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-02.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+  {
+    "id": "hoa-03",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-03.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+  {
+    "id": "hoa-04",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-04.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+    {
+    "id": "hoa-05",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-01.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+    {
+    "id": "hoa-06",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-02.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
+  },
+    {
+    "id": "hoa-07",
+    "name": "Bó Hồng Pastel Nhẹ Nhàng",
+    "price": 350000,
+    "image": "/images/hoa-03.jpg",
+    "category": "hoa-bo",
+    "description": "Tặng kèm thiệp viết tay và giấy gói tối giản."
   }
 ]

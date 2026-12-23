@@ -1,0 +1,10 @@
+.hero {
+  padding: clamp(3rem, 8vw, 6.5rem) clamp(1.25rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  font-size: clamp(3.2rem, 13.5vw, 12rem);
+  font-weight: 800;
+  line-height: 0.88;
+}

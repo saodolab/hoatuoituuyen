@@ -1,0 +1,50 @@
+---
+interface Props {
+  zaloUrl: string;
+}
+
+const { zaloUrl } = Astro.props;
+---
+
+<a
+  href={zaloUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="fab-zalo"
+  aria-label="Nhắn tin qua Zalo"
+>
+  <span class="dot" aria-hidden="true"></span>
+  Zalo
+</a>
+
+<style>
+  .fab-zalo {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.15rem;
+    background: var(--text);
+    color: var(--bg);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    z-index: 20;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .fab-zalo:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6ee7a8;
+  }
+</style>
