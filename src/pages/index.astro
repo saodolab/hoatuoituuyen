@@ -1,16 +1,37 @@
 ---
+import rawProducts from '../data/products.json';
+import type { Product } from '../types/product';
+
+const products = rawProducts as Product[];
+const zaloPhone = '090xxxxxxx';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiệm Hoa Tối Giản</title>
+    <meta name="description" content="Trưng bày các mẫu hoa tươi thiết kế riêng, đặt nhanh qua Zalo." />
+  </head>
+  <body>
+    <header>
+      <h1>HOA TƯƠI</h1>
+    </header>
+
+    <main>
+      <section class="mosaic-grid">
+        {products.map((item) => (
+          <article class="card">
+            <img src={item.image} alt={item.name} loading="lazy" />
+            <h2>{item.name}</h2>
+            <p>{item.price.toLocaleString('vi-VN')}đ</p>
+            <a href={`https://zalo.me/${zaloPhone}`} target="_blank" rel="noopener noreferrer">
+              Liên hệ Zalo
+            </a>
+          </article>
+        ))}
+      </section>
+    </main>
+  </body>
 </html>
