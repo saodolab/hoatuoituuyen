@@ -1,22 +1,12 @@
----
-interface Props {
-  zaloUrl: string;
-}
-
-const { zaloUrl } = Astro.props;
----
-
 <section class="hero">
   <p class="hero-kicker">Tiệm hoa tươi sỉ lẻ</p>
-  <h1 class="hero-title">HOA TƯƠI<br /><span>Tú Uyên</span></h1>
-  <div class="hero-bottom">
-    <p class="hero-desc">
-      Những bó hoa gói nhẹ tay, chọn lọc mỗi sáng cho những dịp đáng nhớ.
-    </p>
-    <a href={zaloUrl} target="_blank" rel="noopener noreferrer" class="btn-zalo-primary">
-      Đặt hoa qua Zalo ↗
-    </a>
-  </div>
+  <h1 class="hero-title">
+    HOA TƯƠI<br />
+    <span>Tú Uyên</span>
+  </h1>
+  <p class="hero-desc">
+    Những bó hoa gói nhẹ tay, chọn lọc mỗi sáng cho những dịp đáng nhớ.
+  </p>
 </section>
 
 <style>
@@ -34,56 +24,31 @@ const { zaloUrl } = Astro.props;
   }
 
   .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(3.2rem, 12.5vw, 10.5rem);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 12.5vw, 10.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
 
-.hero-title span {
-  font-family: var(--font-script);
-  color: var(--accent);
-  font-weight: 400;
-  font-style: normal;
-  text-transform: none;
-  font-size: 1.25em;
-  line-height: 1.1;
-  letter-spacing: 0;
-  display: inline-block;
-  margin-top: 0.08em;
-}
-
-  .hero-bottom {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.5rem;
+  .hero-title span {
+    font-family: var(--font-script);
+    color: var(--accent);
+    font-weight: 400;
+    font-style: normal;
+    text-transform: none;
+    font-size: 1.25em;
+    line-height: 1.1;
+    letter-spacing: 0;
+    display: inline-block;
+    margin-top: 0.08em;
   }
 
   .hero-desc {
+    margin-top: clamp(1.75rem, 3.5vw, 3rem);
     max-width: 34ch;
     color: var(--muted);
     font-size: 1rem;
-  }
-
-  .btn-zalo-primary {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.85rem 1.6rem;
-    background: var(--text);
-    color: var(--bg);
-    border-radius: 999px;
-    font-size: 0.92rem;
-    font-weight: 500;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-
-  .btn-zalo-primary:hover {
-    background: var(--accent);
-    transform: translateY(-2px);
   }
 </style>

@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import FloatingZalo from '../components/FloatingZalo.astro';
 import rawProducts from '../data/products.json';
 import type { Product } from '../types/product';
+import About from '../components/About.astro';
 
 const products = rawProducts as Product[];
 const zaloPhone = '090xxxxxxx'; // Đổi thành số Zalo của tiệm
@@ -36,8 +37,9 @@ const zaloUrl = `https://zalo.me/${zaloPhone}`;
   <body>
     <Header />
     <main>
-      <Hero zaloUrl={zaloUrl} />
+      <Hero />
       <MosaicGrid products={products} />
+      <About />
     </main>
     <Footer />
     <FloatingZalo zaloUrl={zaloUrl} />

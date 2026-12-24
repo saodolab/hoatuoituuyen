@@ -1,21 +1,181 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
 <header class="site-header">
-  <a href="/" class="brand">LOGO</a>
+  <div class="header-inner">
+    <a href={base || '/'} class="brand">LOGO</a>
+
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-label="Mở menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Menu di động" hidden>
+    <a href="#about" class="mobile-link">About</a>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.querySelector<HTMLElement>('#mobile-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+      menu.hidden = !open;
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (!menu.hidden && !toggle.contains(target) && !menu.contains(target)) {
+        setOpen(false);
+      }
+    });
+  }
+</script>
 
 <style>
   .site-header {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    z-index: 10;
+  }
+
+  .header-inner {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    gap: 2.5rem;
     padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
-    border-bottom: 1px solid var(--line);
   }
 
   .brand {
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-family: var(--font-display);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--text);
+  }
+
+  /* Nút hamburger (ẩn trên desktop) */
+  .menu-toggle {
+    display: none;
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  .mobile-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-link {
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  /* Desktop luôn ẩn dropdown mobile */
+  @media (min-width: 641px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  /* Mobile: ẩn link About ngang, hiện hamburger */
+  @media (max-width: 640px) {
+    .site-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
   }
 </style>
